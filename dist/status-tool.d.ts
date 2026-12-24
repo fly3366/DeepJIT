@@ -9,12 +9,8 @@ interface StatusArgs {
 export declare class StatusTool {
     private store;
     private feedback;
-    private dirs;
     private log;
-    constructor(store: DeepJitStore, feedback: ArtifactFeedback, dirs: {
-        skillDir: string;
-        flowDir: string;
-    }, log: (msg: string) => void);
+    constructor(store: DeepJitStore, feedback: ArtifactFeedback, log: (msg: string) => void);
     get toolDefinition(): object;
     private handle;
     /**

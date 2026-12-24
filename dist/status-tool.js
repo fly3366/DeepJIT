@@ -6,12 +6,10 @@ import { metrics } from './metrics.js';
 export class StatusTool {
     store;
     feedback;
-    dirs;
     log;
-    constructor(store, feedback, dirs, log) {
+    constructor(store, feedback, log) {
         this.store = store;
         this.feedback = feedback;
-        this.dirs = dirs;
         this.log = log;
     }
     get toolDefinition() {

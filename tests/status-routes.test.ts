@@ -21,7 +21,7 @@ const stubSkills = { register: () => () => {}, get: async () => undefined, on: (
 function makeDeps(store: DeepJitStore, dir: string) {
   const dirs = { skillDir: path.join(dir, 'skills'), flowDir: path.join(dir, 'flows') }
   const feedback = new ArtifactFeedback(dirs, stubSkills, () => {})
-  const statusTool = new StatusTool(store, feedback, dirs, () => {})
+  const statusTool = new StatusTool(store, feedback, () => {})
   return { store, statusTool, log: () => {}, feedback, dirs }
 }
 
@@ -179,7 +179,7 @@ test('status-routes: POST sanitizes feedback errors (no host path in response)',
   const store = new DeepJitStore(':memory:')
   store.insertArtifact({ type: 'flow', name: 'deepjit-a', description: 'd', file_path: '/no/a.json', status: 'active' })
   const throwingFeedback = { disable: () => { throw new Error('boom at /secret/host/path') }, enable: () => {}, remove: () => {} }
-  const statusTool = new StatusTool(store, throwingFeedback as never, { skillDir: dir, flowDir: dir }, () => {})
+  const statusTool = new StatusTool(store, throwingFeedback as never, () => {})
   const routes: Route[] = []
   registerStatusRoutes(makeCtx(routes) as never, { store, statusTool, log: () => {} })
   const res = await postJson(routes, { action: 'disable', name: 'deepjit-a' })

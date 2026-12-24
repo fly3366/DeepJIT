@@ -141,7 +141,7 @@ export function apply(ctx: Context, config: DeepJitConfig) {
     log,
     config.flowTimeoutMs,
   )
-  const statusTool = new StatusTool(store, feedback, dirs, log)
+  const statusTool = new StatusTool(store, feedback, log)
 
   // Web UI status route. `connection` is web-profile-only, so inject it nested
   // (not in the top-level inject array) to keep headless activation unchanged.

@@ -14,18 +14,15 @@ interface StatusArgs {
 export class StatusTool {
   private store: DeepJitStore
   private feedback: ArtifactFeedback
-  private dirs: { skillDir: string; flowDir: string }
   private log: (msg: string) => void
 
   constructor(
     store: DeepJitStore,
     feedback: ArtifactFeedback,
-    dirs: { skillDir: string; flowDir: string },
     log: (msg: string) => void,
   ) {
     this.store = store
     this.feedback = feedback
-    this.dirs = dirs
     this.log = log
   }
 
